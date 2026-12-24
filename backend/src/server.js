@@ -3,13 +3,15 @@ const cors = require("cors");
 require("dotenv").config();
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
+const projectRoutes=require("./routes/projectRoutes");
+const neo4jDriver = require("./config/neo4j");
 const app = express();
 // prepare incoming reqs, express.json() helps express understand json sent in req body 
 app.use(cors());
 app.use(express.json());
 // now reqs can reach after middleware already applied so order matters
 app.use("/api/auth", authRoutes);
-
+app.use("/api/projects",projectRoutes);
 app.get("/", (req, res) => {
     res.json({
         message: "Contexa backend is running"
