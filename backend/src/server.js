@@ -1,0 +1,23 @@
+const express = require("express");
+const cors = require("cors");
+require("dotenv").config();
+const connectDB = require("./config/db");
+const authRoutes = require("./routes/authRoutes");
+const app = express();
+// prepare incoming reqs, express.json() helps express understand json sent in req body 
+app.use(cors());
+app.use(express.json());
+// now reqs can reach after middleware already applied so order matters
+app.use("/api/auth", authRoutes);
+
+app.get("/", (req, res) => {
+    res.json({
+        message: "Contexa backend is running"
+    });
+});
+connectDB();
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
+    console.log(`Contexa backend running on port ${PORT}`);
+});
+// setup express -> middleware -> routes -> connect db -> start server
