@@ -1,21 +1,36 @@
+const { extractMeetingData } = require("../services/extractionService");
+const { createMeetingGraph } = require("../services/graphService");
 const Meeting = require("../models/Meeting");
 
 const createMeeting = async (req, res) => {
     try {
         // meeting details come from req body 
-        const { title, meetingDate } = req.body;
+        const { title, meetingDate, transcript } = req.body;
 
         const meeting = await Meeting.create({
             // comes from url ,params is the values extracted from the url 
             // this means take project id from the url and attach this meeting to that project 
             projectId: req.params.projectId,// which project basically 
             title,
-            meetingDate
+            meetingDate,
+            transcript
         });
-
+        let extractedData=null;
+        if(transcript){
+            extractedData=await extractMeetingData(transcript);
+            meeting.extractedData= extractedData;
+            await meeting.save();
+            await createMeetingGraph(
+                req.params.projectId,
+                meeting._id.toString(),
+                meeting.title,
+                extractedData
+            );
+        }
         res.status(201).json({
             message: "Meeting created successfully",
-            meeting
+            meeting,
+            extractedData
         });
 
     } catch (error) {

@@ -31,17 +31,58 @@ const meetingSchema = new mongoose.Schema(
             type: String
         },
 
-        decisions: [
-            {
-                type: String
-            }
-        ],
+        extractedData: {
+            meetingDate: {
+                type: String,
+                default: null
+            },
 
-        actionItems: [
-            {
+            topics: [{
                 type: String
-            }
-        ]
+            }],
+
+            decisions: [{
+                text: String,
+                status: String,
+                sourceText: String
+            }],
+
+            changes: [{
+                item: String,
+                from: String,
+                to: String,
+                reason: {
+                    type: String,
+                    default: null
+                },
+                sourceText: String
+            }],
+
+            actionItems: [{
+                task: String,
+                owner: {
+                    type: String,
+                    default: null
+                },
+                deadline: {
+                    type: String,
+                    default: null
+                },
+                status: String,
+                sourceText: String
+            }],
+
+            conflicts: [{
+                topic: String,
+                values: [String],
+                resolved: Boolean,
+                resolution: {
+                    type: String,
+                    default: null
+                },
+                sourceText: String
+            }]
+        }
     },
     {
         timestamps: true

@@ -1,5 +1,6 @@
 const Project = require("../models/Project");
-
+const { getProjectContext } = require("../services/contextService");
+const { answerProjectQuestion } = require("../services/answerService");
 const createProject = async (req, res) => {
     try {
         const { name, description } = req.body;
@@ -22,5 +23,49 @@ const createProject = async (req, res) => {
         });
     }
 };
+const getProjectContextController = async (req, res) => {
+    try {
+        const context = await getProjectContext(req.params.projectId);
 
-module.exports = { createProject };
+        res.status(200).json({
+            projectId: req.params.projectId,
+            context
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: "Failed to retrieve project context",
+            error: error.message
+        });
+    }
+};
+const askProjectQuestion = async (req, res) => {
+    try {
+        const { question } = req.body;
+
+        if (!question) {
+            return res.status(400).json({
+                message: "Question is required"
+            });
+        }
+
+        const context = await getProjectContext(req.params.projectId);
+
+        const answer = await answerProjectQuestion(
+            question,
+            context
+        );
+
+        res.status(200).json({
+            question,
+            answer
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: "Failed to answer question",
+            error: error.message
+        });
+    }
+};
+module.exports = { createProject ,getProjectContextController , askProjectQuestion};
