@@ -14,7 +14,7 @@ const getProjectContext = async (projectId) => {
                    type(r) AS relationship,
                    labels(n) AS type,
                    properties(n) AS data
-            ORDER BY m.id
+            ORDER BY m.meetingDate
             `,
             { projectId }
         );

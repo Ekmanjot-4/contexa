@@ -9,15 +9,25 @@ const createMeetingGraph = async (
     const session = neo4jDriver.session();
 
     try {
+        // 1. Create Project + Meeting
         await session.run(
             `
             MERGE (p:Project {id: $projectId})
             MERGE (m:Meeting {id: $meetingId})
             SET m.title = $title
             MERGE (p)-[:HAS_MEETING]->(m)
+            `,
+            {
+                projectId,
+                meetingId,
+                title
+            }
+        );
 
-            WITH m
-
+        // 2. Decisions
+        await session.run(
+            `
+            MATCH (m:Meeting {id: $meetingId})
             UNWIND $decisions AS decision
             MERGE (d:Decision {
                 text: decision.text,
@@ -26,9 +36,17 @@ const createMeetingGraph = async (
             SET d.status = decision.status,
                 d.sourceText = decision.sourceText
             MERGE (m)-[:MADE]->(d)
+            `,
+            {
+                meetingId,
+                decisions: extractedData.decisions || []
+            }
+        );
 
-            WITH m
-
+        // 3. Action Items
+        await session.run(
+            `
+            MATCH (m:Meeting {id: $meetingId})
             UNWIND $actionItems AS action
             MERGE (a:ActionItem {
                 task: action.task,
@@ -39,17 +57,33 @@ const createMeetingGraph = async (
                 a.status = action.status,
                 a.sourceText = action.sourceText
             MERGE (m)-[:HAS_TASK]->(a)
+            `,
+            {
+                meetingId,
+                actionItems: extractedData.actionItems || []
+            }
+        );
 
-            WITH m
-
+        // 4. Topics
+        await session.run(
+            `
+            MATCH (m:Meeting {id: $meetingId})
             UNWIND $topics AS topic
             MERGE (t:Topic {
                 name: topic
             })
             MERGE (m)-[:DISCUSSED]->(t)
+            `,
+            {
+                meetingId,
+                topics: extractedData.topics || []
+            }
+        );
 
-            WITH m
-
+        // 5. Changes
+        await session.run(
+            `
+            MATCH (m:Meeting {id: $meetingId})
             UNWIND $changes AS change
             MERGE (c:Change {
                 item: change.item,
@@ -60,9 +94,17 @@ const createMeetingGraph = async (
             SET c.reason = change.reason,
                 c.sourceText = change.sourceText
             MERGE (m)-[:CHANGED]->(c)
+            `,
+            {
+                meetingId,
+                changes: extractedData.changes || []
+            }
+        );
 
-            WITH m
-
+        // 6. Conflicts
+        await session.run(
+            `
+            MATCH (m:Meeting {id: $meetingId})
             UNWIND $conflicts AS conflict
             MERGE (c:Conflict {
                 topic: conflict.topic,
@@ -75,17 +117,11 @@ const createMeetingGraph = async (
             MERGE (m)-[:HAS_CONFLICT]->(c)
             `,
             {
-                projectId,
                 meetingId,
-                title,
-
-                decisions: extractedData.decisions || [],
-                actionItems: extractedData.actionItems || [],
-                topics: extractedData.topics || [],
-                changes: extractedData.changes || [],
                 conflicts: extractedData.conflicts || []
             }
         );
+
     } finally {
         await session.close();
     }

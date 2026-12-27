@@ -19,6 +19,10 @@ Extract information ONLY from the provided meeting transcript.
 Do not invent information.
 If information is missing, use null or an empty array.
 
+Always return every field defined in the schema.
+Never omit a field.
+If there are no decisions, changes, action items, or conflicts, return an empty array for that field.
+
 A change means information explicitly changed from one value to another.
 A conflict means two pieces of information disagree and the disagreement is not clearly resolved.
 

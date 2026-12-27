@@ -18,12 +18,17 @@ const createMeeting = async (req, res) => {
         let extractedData=null;
         if(transcript){
             extractedData=await extractMeetingData(transcript);
+            console.log(
+                "EXTRACTED DATA:",
+                JSON.stringify(extractedData, null, 2)
+            );
             meeting.extractedData= extractedData;
             await meeting.save();
             await createMeetingGraph(
                 req.params.projectId,
                 meeting._id.toString(),
                 meeting.title,
+                meeting.meetingDate,
                 extractedData
             );
         }

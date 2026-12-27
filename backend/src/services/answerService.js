@@ -20,7 +20,9 @@ Rules:
 - Do not invent information.
 - Prefer the latest clearly established information when decisions changed over time.
 - If information is conflicting or unclear, explicitly say so.
-- Mention the relevant meeting when useful.
+- Every answer must include the meeting(s) and source evidence supporting the answer.
+- Only include sources that actually support the answer.
+- If the information is unclear, say so and cite the conflicting evidence.
 - Keep the answer concise and practical.
 `
             },
@@ -34,10 +36,50 @@ USER QUESTION:
 ${question}
 `
             }
-        ]
+        ],
+
+        response_format: {
+            type: "json_schema",
+            json_schema: {
+                name: "project_answer",
+                strict: true,
+                schema: {
+                    type: "object",
+                    properties: {
+                        answer: {
+                            type: "string"
+                        },
+                        sources: {
+                            type: "array",
+                            items: {
+                                type: "object",
+                                properties: {
+                                    meeting: {
+                                        type: "string"
+                                    },
+                                    evidence: {
+                                        type: "string"
+                                    }
+                                },
+                                required: [
+                                    "meeting",
+                                    "evidence"
+                                ],
+                                additionalProperties: false
+                            }
+                        }
+                    },
+                    required: [
+                        "answer",
+                        "sources"
+                    ],
+                    additionalProperties: false
+                }
+            }
+        }
     });
 
-    return response.choices[0].message.content;
+    return JSON.parse(response.choices[0].message.content);
 };
 
 module.exports = {
