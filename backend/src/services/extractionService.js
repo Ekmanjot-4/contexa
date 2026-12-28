@@ -28,6 +28,17 @@ A conflict means two pieces of information disagree and the disagreement is not 
 
 Always include the exact source text supporting each extracted decision,
 change, action item, or conflict.
+
+Low-confidence handling:
+Set needsReview to true when the extracted information is uncertain,
+ambiguous, tentative, speculative, or unresolved.
+Set needsReview to false when the information is clearly supported by the transcript.
+
+For decisions, set needsReview to true when status is "unclear".
+For action items, set needsReview to true when status is "unclear".
+For conflicts, set needsReview to true when the conflict is unresolved.
+For changes, set needsReview to true when the transcript does not clearly establish
+that the change actually happened.
 `
             },
             {
@@ -67,9 +78,15 @@ change, action item, or conflict.
                                         type: "string",
                                         enum: ["active", "superseded", "unclear"]
                                     },
+                                    needsReview: { type: "boolean" },
                                     sourceText: { type: "string" }
                                 },
-                                required: ["text", "status", "sourceText"],
+                                required: [
+                                    "text",
+                                    "status",
+                                    "needsReview",
+                                    "sourceText"
+                                ],
                                 additionalProperties: false
                             }
                         },
@@ -85,6 +102,7 @@ change, action item, or conflict.
                                     reason: {
                                         type: ["string", "null"]
                                     },
+                                    needsReview: { type: "boolean" },
                                     sourceText: { type: "string" }
                                 },
                                 required: [
@@ -92,6 +110,7 @@ change, action item, or conflict.
                                     "from",
                                     "to",
                                     "reason",
+                                    "needsReview",
                                     "sourceText"
                                 ],
                                 additionalProperties: false
@@ -114,6 +133,7 @@ change, action item, or conflict.
                                         type: "string",
                                         enum: ["open", "completed", "unclear"]
                                     },
+                                    needsReview: { type: "boolean" },
                                     sourceText: { type: "string" }
                                 },
                                 required: [
@@ -121,6 +141,7 @@ change, action item, or conflict.
                                     "owner",
                                     "deadline",
                                     "status",
+                                    "needsReview",
                                     "sourceText"
                                 ],
                                 additionalProperties: false
@@ -143,6 +164,7 @@ change, action item, or conflict.
                                     resolution: {
                                         type: ["string", "null"]
                                     },
+                                    needsReview: { type: "boolean" },
                                     sourceText: { type: "string" }
                                 },
                                 required: [
@@ -150,6 +172,7 @@ change, action item, or conflict.
                                     "values",
                                     "resolved",
                                     "resolution",
+                                    "needsReview",
                                     "sourceText"
                                 ],
                                 additionalProperties: false

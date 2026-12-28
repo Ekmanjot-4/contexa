@@ -1,5 +1,6 @@
 const { extractMeetingData } = require("../services/extractionService");
 const { createMeetingGraph } = require("../services/graphService");
+const maskPII = require("../utils/maskPII");
 const Meeting = require("../models/Meeting");
 
 const createMeeting = async (req, res) => {
@@ -20,7 +21,7 @@ const createMeeting = async (req, res) => {
             extractedData=await extractMeetingData(transcript);
             console.log(
                 "EXTRACTED DATA:",
-                JSON.stringify(extractedData, null, 2)
+                maskPII(JSON.stringify(extractedData, null, 2))
             );
             meeting.extractedData= extractedData;
             await meeting.save();
