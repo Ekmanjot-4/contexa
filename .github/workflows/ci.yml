@@ -30,3 +30,23 @@ jobs:
       - name: Check backend
         working-directory: backend
         run: node --check src/server.js
+
+      - name: Run backend tests
+        working-directory: backend
+        run: npm test
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Lint frontend
+        working-directory: frontend
+        run: npm run lint
+
+      - name: Build frontend
+        working-directory: frontend
+        run: npm run build
+
+      - name: Build backend Docker image
+        working-directory: backend
+        run: docker build -t contexa-backend .
