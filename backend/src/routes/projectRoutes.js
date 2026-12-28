@@ -1,5 +1,5 @@
 const express = require("express");
-
+const { aiLimiter } = require("../middleware/rateLimiter");
 const {
     createProject,
     getProjects,
@@ -52,6 +52,7 @@ router.get(
 
 router.post(
     "/:projectId/ask",
+    aiLimiter,
     protect,
     protectProject,
     askProjectQuestion

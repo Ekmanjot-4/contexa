@@ -5,6 +5,7 @@ const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const projectRoutes=require("./routes/projectRoutes");
 const neo4jDriver = require("./config/neo4j");
+const { generalLimiter } = require("./middleware/rateLimiter");
 const app = express();
 // prepare incoming reqs, express.json() helps express understand json sent in req body 
 const allowedOrigin = process.env.FRONTEND_URL || "http://localhost:5173";
@@ -16,8 +17,8 @@ app.use(
 );
 app.use(express.json());
 // now reqs can reach after middleware already applied so order matters
-app.use("/api/auth", authRoutes);
-app.use("/api/projects",projectRoutes);
+app.use("/api/auth",generalLimiter, authRoutes);
+app.use("/api/projects",generalLimiter, projectRoutes);
 app.get("/", (req, res) => {
     res.json({
         message: "Contexa backend is running"
