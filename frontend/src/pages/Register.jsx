@@ -32,55 +32,78 @@ function Register() {
     };
 
     return (
-        <div>
-            <h1>Contexa</h1>
-            <h2>Create Account</h2>
+        <div className="auth-page">
+            <div className="auth-card">
 
-            <form onSubmit={handleRegister}>
-                <div>
-                    <label>Name</label>
-                    <input
-                        type="text"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="Your name"
-                        required
-                    />
+                <div className="auth-brand">
+                    CONTEXA
                 </div>
 
-                <div>
-                    <label>Company Email</label>
-                    <input
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="you@nexora.com"
-                        required
-                    />
-                </div>
+                <span className="auth-eyebrow">
+                    PROJECT MEMORY
+                </span>
 
-                <div>
-                    <label>Password</label>
-                    <input
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        placeholder="Password"
-                        required
-                    />
-                </div>
+                <h1>Create your account.</h1>
 
-                <button type="submit">
-                    Create Account
-                </button>
-            </form>
+                <p className="auth-subtitle">
+                    Start building a shared memory for your projects.
+                </p>
 
-            <p>
-                Already have an account?{" "}
-                <button onClick={() => navigate("/login")}>
-                    Login
-                </button>
-            </p>
+                <form onSubmit={handleRegister}>
+
+                    <div>
+                        <label>Name</label>
+                        <input
+                            type="text"
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                            placeholder="Your name"
+                            required
+                        />
+                    </div>
+
+                    <div>
+                        <label>Company Email</label>
+                        <input
+                            type="email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            placeholder="you@nexora.com"
+                            required
+                        />
+                    </div>
+
+                    <div>
+                        <label>Password</label>
+                        <input
+                            type="password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            placeholder="Password"
+                            required
+                        />
+                    </div>
+
+                    <button
+                        className="auth-submit"
+                        type="submit"
+                    >
+                        Create Account
+                    </button>
+
+                </form>
+
+                <p className="auth-footer">
+                    Already have an account?{" "}
+                    <button
+                        className="auth-link"
+                        onClick={() => navigate("/login")}
+                    >
+                        Log in
+                    </button>
+                </p>
+
+            </div>
         </div>
     );
 }

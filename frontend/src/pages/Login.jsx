@@ -31,11 +31,25 @@ function Login() {
     };
 
     return (
-        <div>
-            <h1>Contexa</h1>
-            <h2>Login</h2>
+    <div className="auth-page">
+        <div className="auth-card">
+
+            <div className="auth-brand">
+                CONTEXA
+            </div>
+
+            <span className="auth-eyebrow">
+                PROJECT MEMORY
+            </span>
+
+            <h1>Welcome back.</h1>
+
+            <p className="auth-subtitle">
+                Continue building context around your projects.
+            </p>
 
             <form onSubmit={handleLogin}>
+
                 <div>
                     <label>Email</label>
                     <input
@@ -58,19 +72,28 @@ function Login() {
                     />
                 </div>
 
-                <button type="submit">
-                    Login
+                <button
+                    className="auth-submit"
+                    type="submit"
+                >
+                    Log in
                 </button>
+
             </form>
 
-            <p>
+            <p className="auth-footer">
                 Don't have an account?{" "}
-                <button onClick={() => navigate("/register")}>
-                    Register
+                <button
+                    className="auth-link"
+                    onClick={() => navigate("/register")}
+                >
+                    Create one
                 </button>
             </p>
+
         </div>
-    );
+    </div>
+);
 }
 
 export default Login;
