@@ -1,10 +1,12 @@
 const Groq = require("groq-sdk");
-
+const { logLLMCall } = require("./llmLogService");
 const groq = new Groq({
     apiKey: process.env.GROQ_API_KEY
 });
 
 const answerProjectQuestion = async (question, context) => {
+    const startTime = Date.now();
+    try{
     const response = await groq.chat.completions.create({
         model: "openai/gpt-oss-20b",
 
@@ -78,8 +80,31 @@ ${question}
             }
         }
     });
+    const latencyMs = Date.now() - startTime;
+
+        await logLLMCall({
+            operation: "question_answering",
+            model: "openai/gpt-oss-20b",
+            latencyMs,
+            usage: response.usage,
+            success: true
+        });
+
 
     return JSON.parse(response.choices[0].message.content);
+}catch(error){
+    const latencyMs = Date.now() - startTime;
+
+        await logLLMCall({
+            operation: "question_answering",
+            model: "openai/gpt-oss-20b",
+            latencyMs,
+            success: false,
+            errorMessage: error.message
+        });
+
+        throw error;
+}
 };
 
 module.exports = {
