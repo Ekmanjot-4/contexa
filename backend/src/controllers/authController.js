@@ -8,6 +8,17 @@ const jwt =require("jsonwebtoken");
 const registerUser = async (req, res) => {
     try {
         const { name, email, password } = req.body;
+                const allowedDomain = process.env.ALLOWED_EMAIL_DOMAIN;
+
+        if (
+            allowedDomain &&
+            !email.toLowerCase().endsWith(`@${allowedDomain}`)
+        ) {
+            return res.status(403).json({
+                message:
+                    "Registration is restricted to authorized company accounts"
+            });
+        }
 
         const existingUser = await User.findOne({ email });
 

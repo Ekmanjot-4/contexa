@@ -23,6 +23,23 @@ const createProject = async (req, res) => {
         });
     }
 };
+const getProjects = async (req, res) => {
+    try {
+        const projects = await Project.find({
+            userId: req.userId
+        }).sort({ createdAt: -1 });
+
+        res.status(200).json({
+            projects
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: "Failed to fetch projects",
+            error: error.message
+        });
+    }
+};
 const getProjectContextController = async (req, res) => {
     try {
         const context = await getProjectContext(req.params.projectId);
@@ -68,4 +85,4 @@ const askProjectQuestion = async (req, res) => {
         });
     }
 };
-module.exports = { createProject ,getProjectContextController , askProjectQuestion};
+module.exports = { createProject ,getProjects, getProjectContextController , askProjectQuestion};

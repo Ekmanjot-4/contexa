@@ -7,7 +7,13 @@ const projectRoutes=require("./routes/projectRoutes");
 const neo4jDriver = require("./config/neo4j");
 const app = express();
 // prepare incoming reqs, express.json() helps express understand json sent in req body 
-app.use(cors());
+const allowedOrigin = process.env.FRONTEND_URL || "http://localhost:5173";
+
+app.use(
+    cors({
+        origin: allowedOrigin
+    })
+);
 app.use(express.json());
 // now reqs can reach after middleware already applied so order matters
 app.use("/api/auth", authRoutes);
@@ -15,6 +21,11 @@ app.use("/api/projects",projectRoutes);
 app.get("/", (req, res) => {
     res.json({
         message: "Contexa backend is running"
+    });
+});
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        status: "ok"
     });
 });
 connectDB();
