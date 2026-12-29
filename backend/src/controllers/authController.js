@@ -1,13 +1,23 @@
 const bcrypt = require("bcryptjs");
 const User = require("../models/User");
 const jwt =require("jsonwebtoken");
-//console.log(User);
 // req - request that is coming frm client side that will have some particular attributes
 // res -response backend sends bac to whoever made the req
 // async allows useof await in the code , await handles ops that take time
 const registerUser = async (req, res) => {
     try {
         const { name, email, password } = req.body;
+        if (!name || !email || !password) {
+            return res.status(400).json({
+                message: "Name, email and password are required"
+            });
+}
+
+if (password.length < 8) {
+    return res.status(400).json({
+        message: "Password must be at least 8 characters"
+    });
+}
                 const allowedDomain = process.env.ALLOWED_EMAIL_DOMAIN;
 
         if (
@@ -55,7 +65,11 @@ const registerUser = async (req, res) => {
 const loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
-
+        if (!email || !password) {
+            return res.status(400).json({
+                message: "Email and password are required"
+            });
+}
         const user = await User.findOne({ email });
 
         if (!user) {

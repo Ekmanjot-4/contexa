@@ -7,7 +7,17 @@ const createMeeting = async (req, res) => {
     try {
         // meeting details come from req body 
         const { title, meetingDate, transcript } = req.body;
+        if (!title || !meetingDate || !transcript) {
+            return res.status(400).json({
+                message: "Title, meeting date and transcript are required"
+            });
+        }
 
+if (transcript.length > 500000) {
+    return res.status(400).json({
+        message: "Transcript is too large"
+    });
+}
         const meeting = await Meeting.create({
             // comes from url ,params is the values extracted from the url 
             // this means take project id from the url and attach this meeting to that project 

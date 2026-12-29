@@ -6,7 +6,9 @@ const authRoutes = require("./routes/authRoutes");
 const projectRoutes=require("./routes/projectRoutes");
 const neo4jDriver = require("./config/neo4j");
 const { generalLimiter } = require("./middleware/rateLimiter");
+const helmet = require("helmet");
 const app = express();
+app.use(helmet());
 // prepare incoming reqs, express.json() helps express understand json sent in req body 
 const allowedOrigin = process.env.FRONTEND_URL || "http://localhost:5173";
 
@@ -15,7 +17,7 @@ app.use(
         origin: allowedOrigin
     })
 );
-app.use(express.json());
+app.use(express.json({ limit: "1mb" }));
 // now reqs can reach after middleware already applied so order matters
 app.use("/api/auth",generalLimiter, authRoutes);
 app.use("/api/projects",generalLimiter, projectRoutes);

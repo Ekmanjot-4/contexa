@@ -65,6 +65,11 @@ const askProjectQuestion = async (req, res) => {
                 message: "Question is required"
             });
         }
+        if (question.length > 5000) {
+            return res.status(400).json({
+                message: "Question is too long"
+            });
+        }
 
         const context = await getProjectContext(req.params.projectId);
 
