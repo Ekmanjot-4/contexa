@@ -5,7 +5,8 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import Project from "./pages/Project";
 import Meeting from "./pages/Meeting";
-
+import VerifyEmail from "./pages/VerifyEmail";
+import ResetPassword from "./pages/ResetPassword";
 function ProtectedRoute({ children }) {
     const token = localStorage.getItem("token");
 
@@ -50,12 +51,12 @@ function App() {
                         </ProtectedRoute>
                     }
                 />
-
+                <Route path="/verify-email" element={<VerifyEmail />} />
+                <Route path="/reset-password" element={<ResetPassword />} />
                 <Route
                     path="*"
                     element={<Navigate to="/login" replace />}
                 />
-
             </Routes>
         </BrowserRouter>
     );
